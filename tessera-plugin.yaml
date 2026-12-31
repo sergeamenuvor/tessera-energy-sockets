@@ -1,0 +1,39 @@
+# The sockets of Home Assistant's Energy dashboard: the day as a ring of twenty-four hours, what each socket used and
+# what they take now. It reads what the dashboard already has; nothing is set up twice.
+id: energy_sockets
+version: 0.1.0
+api: "0.32"
+icon: power-socket-eu
+maintainer: sergeamenuvor
+license: MIT
+stage: beta
+topics: [energy, home]
+requires:
+  esphome: 2026.6.2
+# Waveshare's 7-inch screens: ESP32-S3-Touch-LCD-7 and -7B, ESP32-P4-WIFI6-Touch-LCD-7 and -7B.
+boards: [waveshare7, waveshare7b, wavesharep47, wavesharep47b]
+flash_kb: 40
+
+permissions:
+  # Only questions: which devices the Energy dashboard has, what they used, and what their power sensors say now.
+  ha_commands: ["energy/get_prefs", "recorder/statistics_during_period", "history/history_during_period"]
+
+answers:
+  - command: recorder/statistics_during_period
+    fields:
+      start: { path: "[*][*].start", as: numbers }
+      change: { path: "[*][*].change", as: numbers }
+
+tiles:
+  - id: day
+    name: tile_name
+    icon: power-socket-eu
+    sizes: { min: 1x1, max: 9x9, full: true }
+    memory: 1600
+    example: tile_example
+    options:
+      - { id: price, kind: number, optional: true, min: 0, max: 100, step: 0.0001, label: price, hint: price_hint }
+      - { id: money, kind: text, default: "€", label: money, hint: money_hint }
+
+cards:
+  - { id: day, name: card_name, wide: true }

@@ -1,0 +1,34 @@
+{
+  "_meta": {
+    "name": "English"
+  },
+  "screen": {
+    "title": "Energy",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "hours": "{from} to {to}",
+    "now": "{unit} now",
+    "today_cost": "Today, {cost}",
+    "all": "used by all sockets",
+    "cost": "cost",
+    "busiest": "busiest hour",
+    "of_day": "of the day",
+    "of_all": "of all sockets",
+    "rest": "{name}, rest",
+    "more": "More",
+    "empty": "No sockets yet. Add them as individual devices to the Energy dashboard in Home Assistant.",
+    "empty_short": "No sockets yet",
+    "silent": "Home Assistant gave no answer"
+  },
+  "app": {
+    "name": "Energy sockets",
+    "summary": "What your sockets use: the day as a ring of 24 hours, each socket in its own colour, from Home Assistant's Energy dashboard.",
+    "tile_name": "Energy sockets",
+    "tile_example": "The day as a ring, and what each socket used",
+    "card_name": "Energy of the day",
+    "price": "Price of a kWh",
+    "price_hint": "For example 0.30. Leave it empty to show no costs.",
+    "money": "Currency",
+    "money_hint": "A sign such as € goes before the amount, a word such as kr after it."
+  }
+}
